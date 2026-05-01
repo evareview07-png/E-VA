@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Registered user details and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "country": { "type": "string", "enum": ["IN", "US", "UK"] },
+        "currency": { "type": "string", "enum": ["INR", "USD", "GBP"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Investment": {
+      "title": "Investment",
+      "description": "User implemented assets",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "name": { "type": "string" },
+        "amount": { "type": "number" },
+        "buyPrice": { "type": "number" },
+        "type": { "type": "string", "enum": ["Stock", "Mutual Fund", "Crypto", "Gold"] },
+        "region": { "type": "string" }
+      },
+      "required": ["userId", "symbol", "amount"]
+    },
+    "Goal": {
+      "title": "financial Goal",
+      "description": "User defined financial targets",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "deadline": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "targetAmount"]
+    },
+    "Portfolio": {
+      "title": "Portfolio",
+      "description": "User aggregated financial data",
+      "type": "object",
+      "properties": {
+        "salary": { "type": "number" },
+        "mutualFunds": { "type": "number" },
+        "stocks": { "type": "number" },
+        "healthcare": { "type": "number" },
+        "needs": { "type": "number" },
+        "wants": { "type": "number" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      }
+    },
+    "SystemConfig": {
+      "title": "System Configuration",
+      "description": "Global system settings",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" }
+      }
+    },
+    "Announcement": {
+      "title": "System Announcement",
+      "description": "Global broadcasts and notifications",
+      "type": "object",
+      "properties": {
+        "message": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "type": { "type": "string" }
+      },
+      "required": ["message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Store user profiles"
+    },
+    "investments": {
+      "schema": "Investment",
+      "description": "Store user portfolio data"
+    },
+    "goals": {
+      "schema": "Goal",
+      "description": "Store user financial goals"
+    },
+    "portfolios": {
+      "schema": "Portfolio",
+      "description": "Store user aggregated financial data"
+    },
+    "system": {
+      "schema": "SystemConfig",
+      "description": "Global system settings"
+    },
+    "announcements": {
+      "schema": "Announcement",
+      "description": "Global broadcasts and notifications"
+    }
+  }
+}

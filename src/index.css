@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #05070A;
+  --color-panel: #0D1219;
+  --color-teal: #00F5FF;
+  --color-gold: #D4AF37;
+  --color-border: #1A1F26;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-obsidian text-[#E0E0E0] font-sans selection:bg-teal selection:text-obsidian antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+.glass {
+  @apply bg-panel/60 backdrop-blur-xl border border-border shadow-2xl;
+}
+
+.glow-teal {
+  @apply shadow-[0_0_20px_rgba(0,245,255,0.15)];
+}
+
+.glow-gold {
+  @apply shadow-[0_0_20px_rgba(212,175,55,0.1)];
+}
+
+.neural-border {
+  @apply relative;
+}
+
+.neural-border::before {
+  content: "";
+  @apply absolute inset-0 rounded-[inherit] border border-transparent bg-gradient-to-r from-teal/20 via-transparent to-gold/20 [mask-composite:exclude];
+  pointer-events: none;
+}
+

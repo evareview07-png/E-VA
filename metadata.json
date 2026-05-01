@@ -1,0 +1,14 @@
+{
+  "name": "NEEV AI",
+  "description": "Next-gen Economic Engine & Value Intelligence - Your AI Financial Brain.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI Financial Analysis",
+    "Global Tax Optimization",
+    "Investment Intelligence",
+    "Secure Wealth Management"
+  ]
+}
